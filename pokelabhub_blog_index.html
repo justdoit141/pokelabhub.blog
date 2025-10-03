@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PokéLabHub — Explorações & Estratégia Pokémon</title>
+  <meta name="description" content="PokéLabHub.blog: teorias, guias competitivos, fanarts e curiosidades do universo Pokémon. Explore Kanto a Paldea!" />
+  <meta name="author" content="Vinícius" />
+  <meta property="og:title" content="PokéLabHub.blog — Explorações & Estratégia Pokémon" />
+  <meta property="og:description" content="Teorias, guias competitivos, fanarts e curiosidades do universo Pokémon." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PokéLabHub.blog" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ffcb05'/%3E%3Ccircle cx='50' cy='50' r='30' fill='white'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%230a73cc'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#ffcb05; /* poké yellow */
+      --accent-2:#ff4b4b; /* red */
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(180deg,#071022 0%,#071827 60%);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:28px auto;padding:18px}
+
+    header{display:flex;align-items:center;gap:18px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff9b9b);box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+    .logo svg{width:40px;height:40px}
+    h1{font-size:20px;margin:0}
+    .slogan{font-size:13px;color:var(--muted)}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .btn{background:var(--glass);padding:10px 12px;border-radius:10px;font-weight:600;font-size:13px;color:var(--muted)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ffd76b);color:#071022}
+
+    /* layout */
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:22px;margin-top:22px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 6px 16px rgba(2,6,23,0.6)}
+
+    /* hero */
+    .hero{display:flex;gap:18px;align-items:center}
+    .hero-left{flex:1}
+    .hero-right{width:320px}
+    .hero h2{margin:0 0 6px 0;font-size:22px}
+    .hero p{margin:0;color:var(--muted)}
+
+    .post-list{display:grid;gap:12px;margin-top:14px}
+    .post{display:flex;gap:12px;align-items:center}
+    .post .thumb{width:84px;height:64px;border-radius:10px;flex-shrink:0;background:linear-gradient(90deg,#0b2340,#082b20);display:grid;place-items:center;color:#fff;font-weight:700}
+    .post h3{margin:0;font-size:15px}
+    .meta{font-size:12px;color:var(--muted)}
+
+    /* sidebar */
+    aside .search{display:flex;gap:8px}
+    input[type=search]{flex:1;padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.03);color:#e8f1ff}
+
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .tag{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+
+    footer{margin-top:28px;padding:18px;border-radius:12px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:940px){
+      .grid{grid-template-columns:1fr}
+      .hero-right{width:100%}
+      header{gap:12px}
+    }
+
+    /* article page small components */
+    .post-full h2{margin-top:0}
+    .author{display:flex;gap:12px;align-items:center}
+    .avatar{width:44px;height:44px;border-radius:999px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0.2));display:grid;place-items:center;color:#071022;font-weight:800}
+
+    /* simple search results */
+    .hidden{display:none}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .accent{color:var(--accent);font-weight:800}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- transparent-background SVG Poké-inspired icon -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="white" opacity="0.04"/>
+            <circle cx="12" cy="12" r="6" fill="#ffffff"/>
+            <circle cx="12" cy="12" r="2.5" fill="#0a73cc"/>
+          </svg>
+        </div>
+        <div>
+          <h1>PokéLabHub.blog</h1>
+          <div class="slogan">Explorando o mundo Pokémon de forma científica, divertida e lendária!</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="#" onclick="scrollToSection('home');return false;">Início</a>
+        <a class="btn" href="#" onclick="scrollToSection('competitivo');return false;">Competitivo</a>
+        <a class="btn" href="#" onclick="scrollToSection('teorias');return false;">Teorias</a>
+        <a class="btn" href="#" onclick="scrollToSection('fanart');return false;">Fanarts</a>
+        <a class="btn primary" href="#" onclick="scrollToSection('contato');return false;">Quero participar</a>
+      </nav>
+    </header>
+
+    <main class="grid" id="home">
+      <section>
+        <div class="card hero">
+          <div class="hero-left">
+            <h2>Bem-vindo ao PokéLabHub!</h2>
+            <p>Do competitivo às teorias mais malucas — aprenda, discuta e compartilhe com a comunidade. Novos conteúdos toda semana.</p>
+
+            <div class="post-list" id="posts">
+              <!-- sample posts (template) -->
+              <article class="post" data-tags="competitivo,tips">
+                <div class="thumb" aria-hidden="true">VS</div>
+                <div>
+                  <h3>Top 5 Pokémon Subestimados na Competitiva</h3>
+                  <div class="meta">14 de Setembro, 2025 • Competitivo • 8 min</div>
+                </div>
+              </article>
+
+              <article class="post" data-tags="teoria,lore">
+                <div class="thumb">AR</div>
+                <div>
+                  <h3>O Segredo por Trás das Mega Evoluções</h3>
+                  <div class="meta">7 de Setembro, 2025 • Teorias & Mistérios • 6 min</div>
+                </div>
+              </article>
+
+              <article class="post" data-tags="fanart,comunidade">
+                <div class="thumb">FA</div>
+                <div>
+                  <h3>Fanart da Semana: Pikachu Samurai</h3>
+                  <div class="meta">30 de Agosto, 2025 • Fanarts • 2 min</div>
+                </div>
+              </article>
+
+              <article class="post" data-tags="regioes,curiosidades">
+                <div class="thumb">PL</div>
+                <div>
+                  <h3>Explorando Paldea: novas combinações de tipos</h3>
+                  <div class="meta">20 de Agosto, 2025 • Regiões & Descobertas • 7 min</div>
+                </div>
+              </article>
+
+            </div>
+
+            <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+              <a href="#" class="btn">Ver todos os posts</a>
+              <a href="#" class="btn primary">Assinar newsletter</a>
+            </div>
+
+          </div>
+
+          <aside class="hero-right">
+            <div class="card" style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>Pesquisar</strong>
+                <span class="muted">filtrar por tag</span>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:8px" class="search">
+                <input id="searchInput" type="search" placeholder="Buscar posts, ex: 'rain'" oninput="filterPosts()" />
+                <button class="btn" onclick="clearSearch()">Limpar</button>
+              </div>
+
+              <div class="tags" style="margin-top:12px">
+                <button class="tag" onclick="filterByTag('competitivo')">Competitivo</button>
+                <button class="tag" onclick="filterByTag('teoria')">Teorias</button>
+                <button class="tag" onclick="filterByTag('fanart')">Fanart</button>
+                <button class="tag" onclick="filterByTag('regioes')">Regiões</button>
+                <button class="tag" onclick="filterByTag('curiosidades')">Curiosidades</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <strong>Sobre o autor</strong>
+              <div style="margin-top:8px" class="author">
+                <div class="avatar">V</div>
+                <div>
+                  <div style="font-weight:700">Vinícius</div>
+                  <div class="muted" style="font-size:13px">Criador do PokéLabHub • Treinador & Pesquisador</div>
+                </div>
+              </div>
+
+              <div style="margin-top:12px" class="muted">Prefere imagens sem fundo? Sim — todas as artes futuras serão em PNG/SVG sem fundo quando possível.</div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <strong>Newsletter</strong>
+              <p class="muted" style="margin:8px 0 12px 0">Receba resumos semanais e destaque da comunidade.</p>
+              <form onsubmit="event.preventDefault();subscribe();">
+                <input id="email" placeholder="seuemail@exemplo.com" style="width:100%;padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.02);color:#eaf3ff" />
+                <div style="margin-top:8px;display:flex;gap:8px"><button class="btn primary" type="submit">Inscrever</button><button class="btn" type="button" onclick="document.getElementById('email').value=''">Limpar</button></div>
+              </form>
+            </div>
+
+          </aside>
+        </div>
+
+        <!-- single post template (hidden) -->
+        <article id="postTemplate" class="card post-full hidden" style="margin-top:18px">
+          <div class="author"><div class="avatar">V</div><div><div style="font-weight:700">Vinícius</div><div class="muted">14 de Setembro, 2025 • 8 min</div></div></div>
+          <h2>Post título</h2>
+          <p class="muted">Resumo curto do post — sinopse que aparece na lista.</p>
+          <div style="margin-top:12px">
+            <p>Conteúdo do post — aqui você escreve parágrafos, adiciona imagens (PNG com fundo transparente) e códigos embutidos se precisar.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <strong>Destaque da Semana</strong>
+          <div style="margin-top:12px">
+            <h3 style="margin:0">O Segredo por Trás das Mega Evoluções</h3>
+            <p class="muted" style="margin-top:6px">Uma análise que une evidências de jogos e mitos — confira as teorias mais plausíveis.</p>
+            <div style="margin-top:10px"><a href="#" class="btn">Ler agora</a></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <strong>Últimos comentários</strong>
+          <ul style="margin:8px 0 0 16px;color:var(--muted)">
+            <li>João: "Ótima análise sobre Primal Kyogre!"</li>
+            <li>Ana: "Quero ver mais fanarts regionais"</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <strong>Tags populares</strong>
+          <div class="tags" style="margin-top:8px">
+            <span class="tag">competitive</span>
+            <span class="tag">theory</span>
+            <span class="tag">fanart</span>
+            <span class="tag">paldea</span>
+            <span class="tag">shiny</span>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      <div>PokéLabHub.blog — criado por Vinícius • <a href="mailto:pokelabhub.blog@gmail.com">pokelabhub.blog@gmail.com</a></div>
+      <div style="margin-top:8px" class="muted">© 2025 PokéLabHub — Fã-clube e laboratório de ideias para exploradores do universo Pokémon.</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // small interactive functions
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    }
+    function filterPosts(){
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const posts = document.querySelectorAll('.post');
+      posts.forEach(p=>{
+        const text = p.innerText.toLowerCase();
+        p.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    }
+    function clearSearch(){document.getElementById('searchInput').value='';filterPosts();}
+    function filterByTag(tag){
+      const posts = document.querySelectorAll('.post');
+      posts.forEach(p=>{
+        const tags = p.dataset.tags || '';
+        p.style.display = tags.includes(tag) ? 'flex' : 'none';
+      });
+    }
+    function subscribe(){
+      const email = document.getElementById('email').value.trim();
+      if(!email || !email.includes('@')){alert('Digite um email válido.');return}
+      alert('Inscrito com sucesso: ' + email + '\n(Exemplo: você pode conectar este formulário a Mailchimp ou a um servidor.)');
+      document.getElementById('email').value='';
+    }
+
+    // Demo: make sure 'thumb' boxes are visually consistent initials
+    document.querySelectorAll('.thumb').forEach((t,i)=>{
+      if(!t.innerText.trim()) t.innerText = 'P' + (i+1);
+    });
+  </script>
+
+</body>
+</html>
